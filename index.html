@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест: Розчини електролітів | ХМФК</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 12px 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text !important;
+      -webkit-user-select: text !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 18px 24px;
+      margin: 6px auto 20px auto;
+    }
+
+    .college-header {
+      text-align: center;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .college-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .test-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .test-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .progress-text {
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: monospace;
+      font-size: 1.05rem;
+    }
+    .timer-warning {
+      background: var(--danger-bg) !important;
+      color: var(--danger) !important;
+      border-color: #fca5a5 !important;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .start-screen {
+      text-align: left;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .info-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 14px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .info-box ul {
+      margin-left: 20px;
+      margin-top: 4px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .question-card {
+      margin-bottom: 16px;
+    }
+    .q-type-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-bottom: 6px;
+    }
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+    }
+    .option-item:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .matching-container {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .matching-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .matching-table th, .matching-table td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+    .matching-table th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    .matching-row:nth-child(even) {
+      background: #f8fafc;
+    }
+    .matching-select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .matching-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .matching-reference {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .matching-reference strong.ref-header {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary);
+      font-size: 0.94rem;
+    }
+    .matching-reference .ref-item {
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-around;
+      align-items: center;
+      background: var(--primary-light);
+      border: 2px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 18px 0;
+      text-align: center;
+    }
+    .score-metric {
+      flex: 1;
+      min-width: 130px;
+    }
+    .score-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .score-lbl {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .participant-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .sync-status {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .violation-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .violation-zero {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .violation-warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .review-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 22px 0 12px 0;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .review-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      font-size: 0.92rem;
+    }
+    .review-item.rev-correct { border-left: 5px solid var(--success); }
+    .review-item.rev-wrong { border-left: 5px solid var(--danger); }
+    .review-item.rev-partial { border-left: 5px solid var(--warning); }
+    .rev-q-num { font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .rev-user-ans { margin-top: 5px; }
+    .rev-corr-ans { margin-top: 3px; color: var(--success); font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .matching-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 6px; }
+      .container { padding: 14px 12px; }
+      .test-title { font-size: 1.2rem; }
+      .question-title { font-size: 1.05rem; }
+      .nav-buttons { flex-direction: column-reverse; }
+      .nav-buttons .btn { width: 100%; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        user-select: auto !important;
+      }
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .no-print, .btn, .nav-buttons, #topBar, #progressBar, .sync-status {
+        display: none !important;
+      }
+      .review-item { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header class="college-header">
+    <div class="college-name">Харківський машинобудівний фаховий коледж</div>
+    <h1 class="test-title">Тест: «Розчини електролітів»</h1>
+    <div class="test-subtitle">Дисципліна: Хімія • 1 курс (середній рівень)</div>
+  </header>
+
+  <div id="topBar" class="top-bar" style="display: none;">
+    <div id="progressLabel" class="progress-text">Запитання 1 / 10</div>
+    <div id="timerDisplay" class="timer-badge">⏱ 20:00</div>
+  </div>
+  <div id="progressBar" class="progress-track" style="display: none;">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <!-- 1. Стартовий екран -->
+  <section id="startScreen" class="start-screen">
+    <div class="info-box">
+      <strong>Умови та правила тестування:</strong>
+      <ul>
+        <li>Загальна кількість завдань: <strong>10</strong> (6 одновибіркових, 2 багатовибіркових, 2 на відповідність).</li>
+        <li>Час виконання: <strong>20 хвилин</strong>.</li>
+        <li>Оцінювання: за <strong>12-бальною шкалою</strong> із генерацією звіту.</li>
+        <li>Система автоматично фіксує результати в електронному журналі викладача.</li>
+      </ul>
+    </div>
+
+    <form id="startForm" onsubmit="handleStartTest(event)">
+      <div class="form-group">
+        <label for="studentName">Прізвище та ім'я студента: *</label>
+        <input type="text" id="studentName" class="form-control" placeholder="Наприклад: Ольховський Олександр" required autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="studentGroup">Академічна група: *</label>
+        <input type="text" id="studentGroup" class="form-control" placeholder="Наприклад: КТМ-101 або ТЗТ-101" required autocomplete="off">
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+        Почати тестування
+      </button>
+    </form>
+  </section>
+
+  <!-- 2. Екран запитання -->
+  <section id="quizScreen" style="display: none;">
+    <div id="questionContainer" class="question-card"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" class="btn btn-outline" onclick="navigateQuestion(-1)">← Попереднє</button>
+      <button id="nextBtn" class="btn btn-primary" onclick="navigateQuestion(1)">Наступне →</button>
+    </div>
+  </section>
+
+  <!-- 3. Фінальний екран результатів -->
+  <section id="resultScreen" style="display: none;">
+    <h2 style="font-size: 1.35rem; color: var(--text); text-align: center;">Тестування успішно завершено!</h2>
+    
+    <div class="score-banner">
+      <div class="score-metric">
+        <div id="resScore12" class="score-val">10</div>
+        <div class="score-lbl">Оцінка (12 балів)</div>
+      </div>
+      <div class="score-metric">
+        <div id="resPercent" class="score-val" style="color: #0d9488;">85%</div>
+        <div class="score-lbl">Правильність</div>
+      </div>
+      <div class="score-metric">
+        <div id="resRawPoints" class="score-val" style="color: #6366f1;">17 / 20</div>
+        <div class="score-lbl">Первинні бали</div>
+      </div>
+    </div>
+
+    <div class="participant-card">
+      <div><strong>Студент:</strong> <span id="resName">—</span></div>
+      <div><strong>Група:</strong> <span id="resGroup">—</span></div>
+      <div><strong>Час завершення:</strong> <span id="resTime">—</span></div>
+      <div><strong>Виходи з вкладки:</strong> <span id="resViolations">—</span></div>
+    </div>
+
+    <div id="syncStatusBox" class="sync-status sync-success">
+      <span>✅ Результати тесту успішно надіслано до електронного журналу Google Таблиці.</span>
+    </div>
+
+    <div class="no-print" style="margin-bottom: 22px;">
+      <button class="btn btn-primary" onclick="window.print()" style="width: 100%; max-width: 320px; margin: 0 auto; display: block;">
+        📄 Зберегти звіт / Друк у PDF
+      </button>
+    </div>
+
+    <h3 class="review-title">Детальний аналіз та розбір відповідей</h3>
+    <div id="reviewContainer"></div>
+  </section>
+</div>
+
+<script>
+  /* ВБУДОВАНИЙ URL ВАШОГО GOOGLE APPS SCRIPT */
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9eyoPmJSy-OD0sdq0vR2NqKuneVwy1Uancp48nwlNgo8NkHH306u6ese0zcTU8uJeyA/exec";
+
+  const QUESTIONS_DATA = [
+    {
+      id: 1,
+      type: "single",
+      title: "До електролітів належить речовина, розчин або розплав якої проводить електричний струм завдяки розпаду на йони. Укажіть її формулу:",
+      options: [
+        { text: "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (глюкоза)", isCorrect: false },
+        { text: "C<sub>2</sub>H<sub>5</sub>OH (етанол)", isCorrect: false },
+        { text: "KCl (калій хлорид)", isCorrect: true },
+        { text: "O<sub>2</sub> (кисень)", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "KCl — сіль з йонним кристалічним зв'язком; у водному розчині повністю дисоціює на катіони K⁺ та хлорид-аніони Cl⁻."
+    },
+    {
+      id: 2,
+      type: "single",
+      title: "Укажіть формулу аніона, який утворюється під час повної електролітичної дисоціації натрій ортофосфату (Na<sub>3</sub>PO<sub>4</sub>):",
+      options: [
+        { text: "Na<sup>+</sup>", isCorrect: false },
+        { text: "PO<sub>4</sub><sup>3−</sup>", isCorrect: true },
+        { text: "PO<sub>3</sub><sup>3−</sup>", isCorrect: false },
+        { text: "P<sup>3−</sup>", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "Дисоціація солі відбувається за рівнянням: Na₃PO₄ → 3Na⁺ + PO₄³⁻ (де PO₄³⁻ — кислотний залишок ортофосфат-аніон)."
+    },
+    {
+      id: 3,
+      type: "single",
+      title: "Які спільні йони утворюються у водному розчині під час дисоціації нітратної, хлоридної та сульфатної кислот, зумовлюючи зміну кольору метилоранжу на рожевий?",
+      options: [
+        { text: "Гідроксид-іони OH<sup>−</sup>", isCorrect: false },
+        { text: "Катіони Гідрогену H<sup>+</sup> (йони гідроксонію H<sub>3</sub>O<sup>+</sup>)", isCorrect: true },
+        { text: "Хлорид-іони Cl<sup>−</sup>", isCorrect: false },
+        { text: "Сульфат-іони SO<sub>4</sub><sup>2−</sup>", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "Згідно з теорією електролітичної дисоціації, кислоти утворюють єдиний вид катіонів — катіони Гідрогену H⁺."
+    },
+    {
+      id: 4,
+      type: "single",
+      title: "Укажіть речовину, що належить до слабких електролітів (ступінь дисоціації α &lt;&lt; 1):",
+      options: [
+        { text: "Сульфатна кислота (H<sub>2</sub>SO<sub>4</sub>)", isCorrect: false },
+        { text: "Калій гідроксид (KOH)", isCorrect: false },
+        { text: "Карбонатна кислота (H<sub>2</sub>CO<sub>3</sub>)", isCorrect: true },
+        { text: "Натрій нітрат (NaNO<sub>3</sub>)", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "H₂CO₃ є нестійкою та слабкою кислотою, яка у розчині дисоціює оборотно та незначною мірою."
+    },
+    {
+      id: 5,
+      type: "single",
+      title: "Скороченому йонному рівнянню Ag<sup>+</sup> + Cl<sup>−</sup> &rarr; AgCl&darr; відповідає реакція між розчинами:",
+      options: [
+        { text: "AgNO<sub>3</sub> та NaCl", isCorrect: true },
+        { text: "Ag<sub>2</sub>O та HCl", isCorrect: false },
+        { text: "Ag та CuCl<sub>2</sub>", isCorrect: false },
+        { text: "AgNO<sub>3</sub> та BaSO<sub>4</sub>", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "Обидві вихідні речовини (AgNO₃ та NaCl) є розчинними сильними електролітами, тому їхня взаємодія відповідає вказаному скороченому рівнянню."
+    },
+    {
+      id: 6,
+      type: "single",
+      title: "Реакція йонного обміну між водними розчинами натрій карбонату (Na<sub>2</sub>CO<sub>3</sub>) та хлоридної кислоти (HCl) відбувається до кінця внаслідок:",
+      options: [
+        { text: "Утворення важкорозчинного осаду", isCorrect: false },
+        { text: "Виділення газу (CO<sub>2</sub>&uarr;) та утворення слабкого електроліту (H<sub>2</sub>O)", isCorrect: true },
+        { text: "Утворення сильного нерозчинного електроліту", isCorrect: false },
+        { text: "Зміни ступенів окиснення атомів Карбону", isCorrect: false }
+      ],
+      points: 1,
+      explanation: "Рівняння реакції: CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O. Реакція необоротна завдяки виділенню газу та утворенню малодисоційованої речовини води."
+    },
+    {
+      id: 7,
+      type: "multiple",
+      title: "Виберіть ТРИ речовини, які належать до СИЛЬНИХ електролітів у водному розчині:",
+      options: [
+        { text: "HNO<sub>3</sub> (нітратна кислота)", isCorrect: true },
+        { text: "H<sub>2</sub>S (гідроген сульфід)", isCorrect: false },
+        { text: "Ba(OH)<sub>2</sub> (барій гідроксид)", isCorrect: true },
+        { text: "CH<sub>3</sub>COOH (етанова кислота)", isCorrect: false },
+        { text: "K<sub>2</sub>SO<sub>4</sub> (калій сульфат)", isCorrect: true },
+        { text: "H<sub>2</sub>O (вода)", isCorrect: false }
+      ],
+      points: 3,
+      explanation: "Сильними електролітами є сильні кислоти (HNO₃), розчинні основи-луги (Ba(OH)₂) та розчинні середні солі (K₂SO₄)."
+    },
+    {
+      id: 8,
+      type: "multiple",
+      title: "Виберіть ТРИ пари розчинів речовин, під час зливання яких відбувається реакція йонного обміну з утворенням ОСАДУ:",
+      options: [
+        { text: "BaCl<sub>2</sub> та Na<sub>2</sub>SO<sub>4</sub>", isCorrect: true },
+        { text: "KOH та HCl", isCorrect: false },
+        { text: "CuSO<sub>4</sub> та NaOH", isCorrect: true },
+        { text: "AgNO<sub>3</sub> та KBr", isCorrect: true },
+        { text: "Na<sub>2</sub>CO<sub>3</sub> та HNO<sub>3</sub>", isCorrect: false },
+        { text: "KCl та NaNO<sub>3</sub>", isCorrect: false }
+      ],
+      points: 3,
+      explanation: "Утворюються осади: BaSO₄↓ (білий), Cu(OH)₂↓ (блакитний), AgBr↓ (жовтуватий). У парі KOH+HCl виділяється вода, у Na₂CO₃+HNO₃ — газ CO₂."
+    },
+    {
+      id: 9,
+      type: "matching",
+      title: "Установіть відповідність між формулою солі (1–4) та йонами, що утворюються в результаті її повної дисоціації у водному розчині (А–Д):",
+      leftItems: [
+        { id: "1", text: "1. Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>" },
+        { id: "2", text: "2. Ca(OH)<sub>2</sub>" },
+        { id: "3", text: "3. Al(NO<sub>3</sub>)<sub>3</sub>" },
+        { id: "4", text: "4. K<sub>3</sub>PO<sub>4</sub>" }
+      ],
+      rightOptions: [
+        { key: "А", text: "Ca<sup>2+</sup> + 2OH<sup>−</sup>" },
+        { key: "Б", text: "Al<sup>3+</sup> + 3NO<sub>3</sub><sup>−</sup>" },
+        { key: "В", text: "Fe<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup>" },
+        { key: "Г", text: "3K<sup>+</sup> + PO<sub>4</sub><sup>3−</sup>" },
+        { key: "Д", text: "2Fe<sup>3+</sup> + 3SO<sub>4</sub><sup>2−</sup>" }
+      ],
+      correctMapping: { "1": "Д", "2": "А", "3": "Б", "4": "Г" },
+      points: 4,
+      explanation: "Правильні відповідності: 1-Д (2Fe³⁺ + 3SO₄²⁻), 2-А (Ca²⁺ + 2OH⁻), 3-Б (Al³⁺ + 3NO₃⁻), 4-Г (3K⁺ + PO₄³⁻)."
+    },
+    {
+      id: 10,
+      type: "matching",
+      title: "Установіть відповідність між скороченим йонним рівнянням (1–4) та візуальною ознакою перебігу реакції (А–Д):",
+      leftItems: [
+        { id: "1", text: "1. Cu<sup>2+</sup> + 2OH<sup>−</sup> &rarr; Cu(OH)<sub>2</sub>&darr;" },
+        { id: "2", text: "2. Fe<sup>3+</sup> + 3OH<sup>−</sup> &rarr; Fe(OH)<sub>3</sub>&darr;" },
+        { id: "3", text: "3. Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> &rarr; BaSO<sub>4</sub>&darr;" },
+        { id: "4", text: "4. CO<sub>3</sub><sup>2−</sup> + 2H<sup>+</sup> &rarr; CO<sub>2</sub>&uarr; + H<sub>2</sub>O" }
+      ],
+      rightOptions: [
+        { key: "А", text: "Утворення білого нерозчинного в кислотах осаду" },
+        { key: "Б", text: "Утворення драглистого осаду блакитного кольору" },
+        { key: "В", text: "Утворення осаду бурого (іржавого) кольору" },
+        { key: "Г", text: "Утворення яскраво-жовтого осаду" },
+        { key: "Д", text: "Бурхливе виділення безбарвного газу (скипання)" }
+      ],
+      correctMapping: { "1": "Б", "2": "В", "3": "А", "4": "Д" },
+      points: 4,
+      explanation: "Правильні відповідності: 1-Б (Cu(OH)₂ — блакитний осад), 2-В (Fe(OH)₃ — бурий осад), 3-А (BaSO₄ — білий осад), 4-Д (CO₂ — безбарвний газ)."
+    }
+  ];
+
+  const STORAGE_KEY = "hmk_chem_test_rozchyny_state_v4";
+  const TOTAL_TIME_SEC = 20 * 60;
+
+  let state = {
+    studentName: "",
+    studentGroup: "",
+    currentIndex: 0,
+    timeRemaining: TOTAL_TIME_SEC,
+    tabSwitches: 0,
+    questions: [],
+    userAnswers: {},
+    isFinished: false,
+    finishDateStr: ""
+  };
+
+  let timerInterval = null;
+
+  function shuffleArray(arr) {
+    const array = [...arr];
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  function initializeQuizQuestions() {
+    const shuffledQ = shuffleArray(QUESTIONS_DATA);
+    return shuffledQ.map(q => {
+      const qCopy = JSON.parse(JSON.stringify(q));
+      if (qCopy.type === "single" || qCopy.type === "multiple") {
+        qCopy.options = shuffleArray(qCopy.options);
+      }
+      return qCopy;
+    });
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {
+      console.warn("Помилка читання localStorage:", e);
+    }
+    return null;
+  }
+
+  function handleStartTest(e) {
+    e.preventDefault();
+    const nameInput = document.getElementById("studentName").value.trim();
+    const groupInput = document.getElementById("studentGroup").value.trim();
+
+    if (!nameInput || !groupInput) {
+      alert("Будь ласка, вкажіть прізвище, ім'я та академічну групу!");
+      return;
+    }
+
+    state.studentName = nameInput;
+    state.studentGroup = groupInput;
+    state.currentIndex = 0;
+    state.timeRemaining = TOTAL_TIME_SEC;
+    state.tabSwitches = 0;
+    state.userAnswers = {};
+    state.isFinished = false;
+    state.questions = initializeQuizQuestions();
+
+    saveState();
+    launchActiveQuiz();
+  }
+
+  function launchActiveQuiz() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("topBar").style.display = "flex";
+    document.getElementById("progressBar").style.display = "block";
+    document.getElementById("quizScreen").style.display = "block";
+
+    renderCurrentQuestion();
+    startTimer();
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+      state.timeRemaining--;
+      if (state.timeRemaining % 5 === 0) saveState();
+
+      updateTimerDisplay();
+
+      if (state.timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert("Час тестування вичерпано! Тест завершується автоматично.");
+        finishQuiz();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(Math.max(0, state.timeRemaining) / 60);
+    const secs = Math.max(0, state.timeRemaining) % 60;
+    const timerEl = document.getElementById("timerDisplay");
+    timerEl.textContent = `⏱ ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+    if (state.timeRemaining <= 120) {
+      timerEl.classList.add("timer-warning");
+    } else {
+      timerEl.classList.remove("timer-warning");
+    }
+  }
+
+  function renderCurrentQuestion() {
+    const total = state.questions.length;
+    const currQ = state.questions[state.currentIndex];
+    const qId = currQ.id;
+
+    document.getElementById("progressLabel").textContent = `Запитання ${state.currentIndex + 1} / ${total}`;
+    const percentProgress = ((state.currentIndex + 1) / total) * 100;
+    document.getElementById("progressFill").style.width = `${percentProgress}%`;
+
+    document.getElementById("prevBtn").style.visibility = state.currentIndex === 0 ? "hidden" : "visible";
+    const nextBtn = document.getElementById("nextBtn");
+    nextBtn.textContent = state.currentIndex === total - 1 ? "Завершити тест ✔" : "Наступне →";
+
+    const container = document.getElementById("questionContainer");
+    let typeBadgeLabel = "Одне правильне твердження";
+    if (currQ.type === "multiple") typeBadgeLabel = "Кілька правильних відповідей (виберіть 3)";
+    if (currQ.type === "matching") typeBadgeLabel = "Встановлення відповідності (4 логічні пари)";
+
+    let html = `
+      <span class="q-type-badge">${typeBadgeLabel}</span>
+      <div class="question-title">${state.currentIndex + 1}. ${currQ.title}</div>
+    `;
+
+    if (currQ.type === "single") {
+      const selectedVal = state.userAnswers[qId] !== undefined ? state.userAnswers[qId] : null;
+      html += `<div class="options-list">`;
+      currQ.options.forEach((opt, idx) => {
+        const isChecked = selectedVal === idx;
+        html += `
+          <label class="option-item ${isChecked ? 'selected' : ''}" onclick="selectSingleOption(${qId}, ${idx})">
+            <input type="radio" name="opt_${qId}" value="${idx}" ${isChecked ? 'checked' : ''}>
+            <span>${opt.text}</span>
+          </label>
+        `;
+      });
+      html += `</div>`;
+    }
+    else if (currQ.type === "multiple") {
+      const selectedArr = state.userAnswers[qId] || [];
+      html += `<div class="options-list">`;
+      currQ.options.forEach((opt, idx) => {
+        const isChecked = selectedArr.includes(idx);
+        html += `
+          <label class="option-item ${isChecked ? 'selected' : ''}" onclick="toggleMultipleOption(event, ${qId}, ${idx})">
+            <input type="checkbox" name="opt_${qId}" value="${idx}" ${isChecked ? 'checked' : ''} onclick="event.stopPropagation(); toggleMultipleOption(event, ${qId}, ${idx})">
+            <span>${opt.text}</span>
+          </label>
+        `;
+      });
+      html += `</div>`;
+    }
+    else if (currQ.type === "matching") {
+      const currentMap = state.userAnswers[qId] || {};
+      html += `
+        <div class="matching-container">
+          <div>
+            <table class="matching-table">
+              <thead>
+                <tr>
+                  <th style="width: 58%;">Елемент / Рівняння</th>
+                  <th style="width: 42%;">Відповідність</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+      currQ.leftItems.forEach(item => {
+        const selectedKey = currentMap[item.id] || "";
+        html += `
+          <tr class="matching-row">
+            <td><strong>${item.text}</strong></td>
+            <td>
+              <select class="matching-select" onchange="setMatchingAnswer(${qId}, '${item.id}', this.value)">
+                <option value="">-- Оберіть --</option>
+                ${currQ.rightOptions.map(r => `
+                  <option value="${r.key}" ${selectedKey === r.key ? 'selected' : ''}>
+                    ${r.key}
+                  </option>
+                `).join('')}
+              </select>
+            </td>
+          </tr>
+        `;
+      });
+      html += `
+              </tbody>
+            </table>
+          </div>
+          <div class="matching-reference">
+            <strong class="ref-header">Варіанти для вибору:</strong>
+            ${currQ.rightOptions.map(r => `<div class="ref-item"><strong>${r.key}</strong> — ${r.text}</div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    container.innerHTML = html;
+  }
+
+  function selectSingleOption(qId, idx) {
+    state.userAnswers[qId] = idx;
+    saveState();
+    renderCurrentQuestion();
+  }
+
+  function toggleMultipleOption(event, qId, idx) {
+    if (!state.userAnswers[qId]) state.userAnswers[qId] = [];
+    const arr = state.userAnswers[qId];
+    const pos = arr.indexOf(idx);
+
+    if (pos > -1) {
+      arr.splice(pos, 1);
+    } else {
+      if (arr.length >= 3) {
+        alert("Можна обрати не більше 3-х варіантів відповідей!");
+        event.preventDefault();
+        return;
+      }
+      arr.push(idx);
+    }
+    saveState();
+    renderCurrentQuestion();
+  }
+
+  function setMatchingAnswer(qId, leftId, chosenKey) {
+    if (!state.userAnswers[qId]) state.userAnswers[qId] = {};
+    if (chosenKey === "") {
+      delete state.userAnswers[qId][leftId];
+    } else {
+      state.userAnswers[qId][leftId] = chosenKey;
+    }
+    saveState();
+  }
+
+  function navigateQuestion(direction) {
+    const nextIdx = state.currentIndex + direction;
+    if (nextIdx < 0) return;
+
+    if (nextIdx >= state.questions.length) {
+      const unansweredCount = state.questions.filter(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans === undefined || ans === null) return true;
+        if (q.type === "multiple" && (!Array.isArray(ans) || ans.length === 0)) return true;
+        if (q.type === "matching" && Object.keys(ans).length < q.leftItems.length) return true;
+        return false;
+      }).length;
+
+      let msg = "Ви дійсно бажаєте завершити тестування?";
+      if (unansweredCount > 0) {
+        msg = `У вас залишилося ${unansweredCount} незавершених завдань! Все одно завершити?`;
+      }
+
+      if (confirm(msg)) {
+        finishQuiz();
+      }
+      return;
+    }
+
+    state.currentIndex = nextIdx;
+    saveState();
+    renderCurrentQuestion();
+  }
+
+  function calculateTotalScore() {
+    let rawScore = 0;
+    const maxRawScore = 20;
+    const details = [];
+
+    state.questions.forEach(q => {
+      let earned = 0;
+      let status = "wrong";
+      const userAns = state.userAnswers[q.id];
+
+      if (q.type === "single") {
+        if (userAns !== undefined && q.options[userAns] && q.options[userAns].isCorrect) {
+          earned = 1;
+          status = "correct";
+        }
+      } 
+      else if (q.type === "multiple") {
+        const chosen = Array.isArray(userAns) ? userAns : [];
+        let correctPicks = 0;
+        let incorrectPicks = 0;
+
+        chosen.forEach(idx => {
+          if (q.options[idx] && q.options[idx].isCorrect) correctPicks++;
+          else incorrectPicks++;
+        });
+
+        earned = Math.max(0, correctPicks - incorrectPicks);
+        if (earned === 3) status = "correct";
+        else if (earned > 0) status = "partial";
+      } 
+      else if (q.type === "matching") {
+        const mapping = userAns || {};
+        let matched = 0;
+        for (const [k, v] of Object.entries(q.correctMapping)) {
+          if (mapping[k] === v) matched++;
+        }
+        earned = matched;
+        if (earned === 4) status = "correct";
+        else if (earned > 0) status = "partial";
+      }
+
+      rawScore += earned;
+      details.push({ q, earned, status, userAns });
+    });
+
+    const percent = Math.round((rawScore / maxRawScore) * 100);
+
+    let score12 = 1;
+    if (percent >= 95) score12 = 12;
+    else if (percent >= 89) score12 = 11;
+    else if (percent >= 81) score12 = 10;
+    else if (percent >= 73) score12 = 9;
+    else if (percent >= 65) score12 = 8;
+    else if (percent >= 56) score12 = 7;
+    else if (percent >= 48) score12 = 6;
+    else if (percent >= 38) score12 = 5;
+    else if (percent >= 28) score12 = 4;
+    else if (percent >= 19) score12 = 3;
+    else if (percent >= 10) score12 = 2;
+    else score12 = 1;
+
+    return { rawScore, maxRawScore, percent, score12, details };
+  }
+
+  function finishQuiz() {
+    clearInterval(timerInterval);
+    state.isFinished = true;
+    const now = new Date();
+    state.finishDateStr = now.toLocaleString("uk-UA", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    saveState();
+
+    const result = calculateTotalScore();
+
+    /* ФОРМУВАННЯ ДАНИХ ТА ВІДПРАВКА В GOOGLE APPS SCRIPT */
+    const qScoresMap = {};
+    result.details.forEach(item => {
+      qScoresMap[item.q.id] = item.earned;
+    });
+
+    const payload = {
+      timestamp: state.finishDateStr,
+      studentName: state.studentName,
+      studentGroup: state.studentGroup,
+      score12: result.score12,
+      percent: result.percent,
+      rawScore: result.rawScore,
+      maxRawScore: result.maxRawScore,
+      tabSwitches: state.tabSwitches,
+      qScores: qScoresMap
+    };
+
+    if (SCRIPT_URL && SCRIPT_URL.startsWith("http")) {
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(payload)
+      }).catch(err => {
+        console.warn("Помилка фонової передачі даних:", err);
+      });
+    }
+
+    document.getElementById("topBar").style.display = "none";
+    document.getElementById("progressBar").style.display = "none";
+    document.getElementById("quizScreen").style.display = "none";
+
+    document.getElementById("resScore12").textContent = result.score12;
+    document.getElementById("resPercent").textContent = `${result.percent}%`;
+    document.getElementById("resRawPoints").textContent = `${result.rawScore} / ${result.maxRawScore}`;
+
+    document.getElementById("resName").textContent = state.studentName;
+    document.getElementById("resGroup").textContent = state.studentGroup;
+    document.getElementById("resTime").textContent = state.finishDateStr;
+
+    const violEl = document.getElementById("resViolations");
+    if (state.tabSwitches === 0) {
+      violEl.innerHTML = `<span class="violation-tag violation-zero">0 (порушень не зафіксовано)</span>`;
+    } else {
+      violEl.innerHTML = `<span class="violation-tag violation-warn">${state.tabSwitches} перемикань вкладки</span>`;
+    }
+
+    const revContainer = document.getElementById("reviewContainer");
+    let revHtml = "";
+
+    result.details.forEach((item, index) => {
+      const q = item.q;
+      let badgeClass = "rev-wrong";
+      let statusText = "❌ Неправильно (0 балів)";
+      if (item.status === "correct") {
+        badgeClass = "rev-correct";
+        statusText = `✔ Правильно (${item.earned} б.)`;
+      } else if (item.status === "partial") {
+        badgeClass = "rev-partial";
+        statusText = `⚠ Частково правильно (${item.earned} б.)`;
+      }
+
+      revHtml += `
+        <div class="review-item ${badgeClass}">
+          <div class="rev-q-num">№ ${index + 1}. ${q.title}</div>
+          <div style="font-weight: 600; font-size: 0.88rem; margin-bottom: 5px;">Результат: ${statusText}</div>
+      `;
+
+      if (q.type === "single") {
+        const uPick = item.userAns !== undefined && q.options[item.userAns] ? q.options[item.userAns].text : "Відповіді не надано";
+        const cPick = q.options.find(o => o.isCorrect).text;
+        revHtml += `
+          <div class="rev-user-ans"><strong>Ваша відповідь:</strong> ${uPick}</div>
+          <div class="rev-corr-ans"><strong>Еталонна відповідь:</strong> ${cPick}</div>
+        `;
+      } else if (q.type === "multiple") {
+        const chosen = Array.isArray(item.userAns) ? item.userAns.map(i => q.options[i].text).join("; ") : "Відповіді не надано";
+        const correctList = q.options.filter(o => o.isCorrect).map(o => o.text).join("; ");
+        revHtml += `
+          <div class="rev-user-ans"><strong>Ваш вибір:</strong> ${chosen || "Не обрано"}</div>
+          <div class="rev-corr-ans"><strong>Правильні відповіді:</strong> ${correctList}</div>
+        `;
+      } else if (q.type === "matching") {
+        const uMap = item.userAns || {};
+        const uTextList = q.leftItems.map(l => `${l.text.replace(/<[^>]*>?/gm, '')} &rarr; ${uMap[l.id] || "—"}`).join(" | ");
+        const cTextList = q.leftItems.map(l => `${l.text.replace(/<[^>]*>?/gm, '')} &rarr; ${q.correctMapping[l.id]}`).join(" | ");
+        revHtml += `
+          <div class="rev-user-ans"><strong>Ваші відповідності:</strong> ${uTextList}</div>
+          <div class="rev-corr-ans"><strong>Правильні пари:</strong> ${cTextList}</div>
+        `;
+      }
+
+      revHtml += `
+          <div style="margin-top: 6px; font-size: 0.86rem; color: #475569; font-style: italic;">
+            Пояснення: ${q.explanation}
+          </div>
+        </div>
+      `;
+    });
+
+    revContainer.innerHTML = revHtml;
+    document.getElementById("resultScreen").style.display = "block";
+  }
+
+  /* ЗАХИСТ ВІД СПИСУВАННЯ */
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && !state.isFinished && state.questions.length > 0) {
+      state.tabSwitches++;
+      saveState();
+    }
+  });
+
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "a", "x"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+    if (e.key === "F12") {
+      e.preventDefault();
+    }
+  });
+
+  /* АВТОВІДНОВЛЕННЯ СЕСІЇ */
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = loadState();
+    if (saved && saved.studentName) {
+      state = saved;
+      if (state.isFinished) {
+        finishQuiz();
+      } else {
+        launchActiveQuiz();
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
